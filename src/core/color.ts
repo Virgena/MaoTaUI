@@ -1,227 +1,268 @@
-export const DEFAULT_SEED = "#a95d68";
+import {
+  COLOR_ROLES,
+  COLOR_SCALE_STEPS,
+  type ColorRole,
+  type ColorScaleStep,
+  type ColorTokenName,
+  type ColorValueName,
+} from "./tokens.ts";
 
-export type MonetTheme = "dark" | "light";
+export type ColorTheme = "light" | "dark";
+export type MonetTheme = ColorTheme;
 
-export type MonetPalette = Record<string, string>;
+export interface ColorValue {
+  lightness: number;
+  chroma: number;
+  hue: number;
+  hex: string;
+}
 
-const MIN_RATIO = 4.5;
-const ON_DARK = "#0f1015";
+const MIN_TEXT_CONTRAST = 4.5;
+const MIN_UI_CONTRAST = 3;
+
+interface RoleDefinition {
+  hue: number;
+  chroma: number;
+  solidLightness: number;
+  on: "light" | "dark";
+}
+
+const LIGHTNESS = [0.972, 0.945, 0.892, 0.82, 0.715, 0.62, 0.52, 0.44, 0.36, 0.28, 0.215] as const;
+const CHROMA_FACTORS = [0.066, 0.132, 0.264, 0.453, 0.748, 1, 0.959, 0.811, 0.664, 0.516, 0.396] as const;
 const ON_LIGHT = "#ffffff";
+const ON_DARK = "#18191c";
+
+const ROLE_DEFINITIONS = {
+  primary: { hue: 255, chroma: 0.17, solidLightness: 0.55, on: "light" },
+  secondary: { hue: 342, chroma: 0.2, solidLightness: 0.8, on: "dark" },
+  info: { hue: 225, chroma: 0.13, solidLightness: 0.68, on: "dark" },
+  success: { hue: 150, chroma: 0.15, solidLightness: 0.68, on: "dark" },
+  warning: { hue: 80, chroma: 0.15, solidLightness: 0.78, on: "dark" },
+  danger: { hue: 25, chroma: 0.21, solidLightness: 0.58, on: "light" },
+  neutral: { hue: 250, chroma: 0.012, solidLightness: 0.52, on: "light" },
+} satisfies Record<ColorRole, RoleDefinition>;
+
+const FOUNDATIONS = {
+  light: {
+    bg: [0.977, 0.002, 250],
+    surface1: [1, 0, 250],
+    surface2: [0.955, 0.004, 250],
+    surface3: [0.905, 0.007, 250],
+    border: [0.86, 0.008, 250],
+    borderStrong: [0.73, 0.012, 250],
+    text: [0.2, 0.008, 250],
+    textMuted: [0.46, 0.012, 250],
+    textFaint: [0.64, 0.008, 250],
+  },
+  dark: {
+    bg: [0.13, 0.004, 250],
+    surface1: [0.18, 0.006, 250],
+    surface2: [0.24, 0.008, 250],
+    surface3: [0.3, 0.01, 250],
+    border: [0.38, 0.012, 250],
+    borderStrong: [0.52, 0.014, 250],
+    text: [0.96, 0.004, 250],
+    textMuted: [0.73, 0.008, 250],
+    textFaint: [0.6, 0.007, 250],
+  },
+} as const;
+
+export const THEME_SHADOWS = {
+  light: {
+    "--mt-shadow": "0 16px 42px rgb(10 12 15 / 0.08), 0 2px 8px rgb(10 12 15 / 0.05)",
+    "--mt-shadow-overlay": "0 18px 48px rgb(10 12 15 / 0.18)",
+  },
+  dark: {
+    "--mt-shadow": "0 18px 48px rgb(0 0 0 / 0.24)",
+    "--mt-shadow-overlay": "0 20px 56px rgb(0 0 0 / 0.4)",
+  },
+} as const;
 
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
 }
 
-function hexOf(seed: string): string {
-  const matched = /^#?([0-9a-f]{6})$/i.exec(seed.trim());
-  return `#${(matched?.[1] ?? DEFAULT_SEED.slice(1)).toLowerCase()}`;
+function gamma(value: number): string {
+  const channel = value <= 0.0031308 ? 12.92 * value : 1.055 * value ** (1 / 2.4) - 0.055;
+  return Math.round(clamp(channel, 0, 1) * 255)
+    .toString(16)
+    .padStart(2, "0");
 }
 
-function seedHsl(seed: string): { h: number; s: number; l: number } {
-  const hex = hexOf(seed).slice(1);
-  const channel = (i: number) => parseInt(hex.slice(i * 2, i * 2 + 2), 16) / 255;
-  const r = channel(0);
-  const g = channel(1);
-  const b = channel(2);
-  const max = Math.max(r, g, b);
-  const min = Math.min(r, g, b);
-  const l = (max + min) / 2;
-  const span = max - min;
-  if (span === 0) return { h: 0, s: 0, l: l * 100 };
-  const h = max === r ? (g - b) / span : max === g ? (b - r) / span + 2 : (r - g) / span + 4;
-  return { h: (((h * 60) % 360) + 360) % 360, s: (span / (1 - Math.abs(2 * l - 1))) * 100, l: l * 100 };
+export function oklchToHex(lightness: number, chroma: number, hue: number): string {
+  const angle = (hue * Math.PI) / 180;
+  const a = chroma * Math.cos(angle);
+  const b = chroma * Math.sin(angle);
+  const l = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const m = (lightness - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (lightness - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  const r = 4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s;
+  const g = -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s;
+  const channelB = -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s;
+  return `#${gamma(r)}${gamma(g)}${gamma(channelB)}`;
 }
 
-function hueToRgb(p: number, q: number, t: number): number {
-  const x = t < 0 ? t + 1 : t > 1 ? t - 1 : t;
-  if (x < 1 / 6) return p + (q - p) * 6 * x;
-  if (x < 1 / 2) return q;
-  if (x < 2 / 3) return p + (q - p) * (2 / 3 - x) * 6;
-  return p;
-}
-
-export function rgbHex(h: number, s: number, l: number): string {
-  const sn = clamp(s, 0, 100) / 100;
-  const ln = clamp(l, 0, 100) / 100;
-  const q = ln < 0.5 ? ln * (1 + sn) : ln + sn - ln * sn;
-  const p = 2 * ln - q;
-  const to = (t: number) => Math.round(hueToRgb(p, q, t) * 255).toString(16).padStart(2, "0");
-  return `#${to((h / 360 + 1 / 3) % 1)}${to((h / 360) % 1)}${to((h / 360 - 1 / 3) % 1)}`;
+function value(lightness: number, chroma: number, hue: number): ColorValue {
+  return { lightness, chroma, hue, hex: oklchToHex(lightness, chroma, hue) };
 }
 
 export function luminance(hex: string): number {
-  if (!/^#[0-9a-f]{6}$/i.test(hex)) throw new Error(`只支持 #rrggbb, 收到: ${hex}`);
-  const channel = (i: number) => {
-    const c = parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16) / 255;
-    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  if (!/^#[0-9a-f]{6}$/i.test(hex)) throw new Error(`只支持 #rrggbb，收到: ${hex}`);
+  const channel = (index: number) => {
+    const color = parseInt(hex.slice(1 + index * 2, 3 + index * 2), 16) / 255;
+    return color <= 0.03928 ? color / 12.92 : ((color + 0.055) / 1.055) ** 2.4;
   };
   return 0.2126 * channel(0) + 0.7152 * channel(1) + 0.0722 * channel(2);
 }
 
 export function contrast(a: string, b: string): number {
-  const x = luminance(a);
-  const y = luminance(b);
-  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  const first = luminance(a);
+  const second = luminance(b);
+  return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
 }
 
-function onFill(fill: string): string | null {
-  if (contrast(fill, ON_LIGHT) >= MIN_RATIO) return ON_LIGHT;
-  if (contrast(fill, ON_DARK) >= MIN_RATIO) return ON_DARK;
-  return null;
+function onColor(fill: string, preferred: "light" | "dark"): string {
+  const primary = preferred === "light" ? ON_LIGHT : ON_DARK;
+  const fallback = preferred === "light" ? ON_DARK : ON_LIGHT;
+  return contrast(fill, primary) >= 4.5 ? primary : fallback;
+}
+
+export function foundationColors(theme: ColorTheme): Record<string, ColorValue> {
+  return Object.fromEntries(
+    Object.entries(FOUNDATIONS[theme]).map(([name, [lightness, chroma, hue]]) => [
+      name,
+      value(lightness, chroma, hue),
+    ]),
+  );
+}
+
+export function semanticScale(theme: ColorTheme, role: ColorRole): Record<ColorScaleStep, ColorValue> {
+  const definition = ROLE_DEFINITIONS[role];
+  return Object.fromEntries(
+    COLOR_SCALE_STEPS.map((step, index) => {
+      const sourceIndex = theme === "light" ? index : LIGHTNESS.length - 1 - index;
+      const lightness = LIGHTNESS[sourceIndex]!;
+      const chroma = definition.chroma * CHROMA_FACTORS[sourceIndex]!;
+      return [step, value(lightness, chroma, definition.hue)];
+    }),
+  ) as Record<ColorScaleStep, ColorValue>;
+}
+
+export function semanticColors(
+  theme: ColorTheme,
+  role: ColorRole,
+): { solid: ColorValue; on: string; text: ColorValue; soft: ColorValue } {
+  const definition = ROLE_DEFINITIONS[role];
+  const scale = semanticScale(theme, role);
+  const solid = value(definition.solidLightness, definition.chroma, definition.hue);
+  return {
+    solid,
+    on: onColor(solid.hex, definition.on),
+    text: scale[theme === "light" ? "700" : "600"],
+    soft: scale[theme === "light" ? "50" : "100"],
+  };
+}
+
+export function validateColorTheme(theme: ColorTheme): void {
+  const foundation = foundationColors(theme);
+  const surfaces = [foundation.bg!, foundation.surface1!, foundation.surface2!, foundation.surface3!];
+
+  for (const text of [foundation.text!, foundation.textMuted!]) {
+    for (const surface of surfaces) {
+      const ratio = contrast(text.hex, surface.hex);
+      if (ratio < MIN_TEXT_CONTRAST) {
+        throw new Error(`${theme}: 文字 ${text.hex} 对 ${surface.hex} 仅 ${ratio.toFixed(2)}:1`);
+      }
+    }
+  }
+
+  for (const role of COLOR_ROLES) {
+    const colors = semanticColors(theme, role);
+    const solidRatio = contrast(colors.solid.hex, colors.on);
+    if (solidRatio < MIN_TEXT_CONTRAST) {
+      throw new Error(`${theme}: ${role} 实心文字对比度仅 ${solidRatio.toFixed(2)}:1`);
+    }
+
+    for (const surface of [...surfaces, colors.soft]) {
+      const ratio = contrast(colors.text.hex, surface.hex);
+      if (ratio < MIN_TEXT_CONTRAST) {
+        throw new Error(`${theme}: ${role}-text 对 ${surface.hex} 仅 ${ratio.toFixed(2)}:1`);
+      }
+    }
+
+    const scale = semanticScale(theme, role);
+    for (let index = 1; index < COLOR_SCALE_STEPS.length; index += 1) {
+      const previous = luminance(scale[COLOR_SCALE_STEPS[index - 1]!].hex);
+      const current = luminance(scale[COLOR_SCALE_STEPS[index]!].hex);
+      if (theme === "light" ? current >= previous : current <= previous) {
+        throw new Error(`${theme}: ${role} 色阶方向错误`);
+      }
+    }
+  }
+
+  const primary = semanticColors(theme, "primary").solid.hex;
+  const focusRatio = contrast(primary, foundation.bg!.hex);
+  if (focusRatio < MIN_UI_CONTRAST) {
+    throw new Error(`${theme}: 主色焦点与页面底色对比度仅 ${focusRatio.toFixed(2)}:1`);
+  }
+}
+
+export function colorTokens(theme: ColorTheme): Record<ColorValueName, string> {
+  validateColorTheme(theme);
+  const foundations = foundationColors(theme);
+  const tokens = {
+    "--mt-bg": foundations.bg!.hex,
+    "--mt-surface-1": foundations.surface1!.hex,
+    "--mt-surface-2": foundations.surface2!.hex,
+    "--mt-surface-3": foundations.surface3!.hex,
+    "--mt-border": foundations.border!.hex,
+    "--mt-border-strong": foundations.borderStrong!.hex,
+    "--mt-text": foundations.text!.hex,
+    "--mt-text-muted": foundations.textMuted!.hex,
+    "--mt-text-faint": foundations.textFaint!.hex,
+  } as Record<ColorValueName, string>;
+
+  for (const role of COLOR_ROLES) {
+    const definition = ROLE_DEFINITIONS[role];
+    const colors = semanticColors(theme, role);
+    tokens[`--mt-${role}`] = colors.solid.hex;
+    tokens[`--mt-on-${role}`] = onColor(colors.solid.hex, definition.on);
+    tokens[`--mt-${role}-text`] = colors.text.hex;
+    tokens[`--mt-${role}-soft`] = colors.soft.hex;
+    const scale = semanticScale(theme, role);
+    for (const step of COLOR_SCALE_STEPS) {
+      tokens[`--mt-${role}-${step}`] = scale[step].hex;
+    }
+  }
+  return tokens;
 }
 
 export function toneStyle(color: string): Record<string, string> {
-  if (color === "neutral" || color in HUE) {
+  if (COLOR_ROLES.includes(color as ColorRole)) {
     return {
-      "--c": `var(--mt-color-${color})`,
-      "--c-fill": `var(--mt-fill-${color})`,
+      "--c": `var(--mt-${color}-text)`,
+      "--c-fill": `var(--mt-${color})`,
       "--on-c": `var(--mt-on-${color})`,
     };
   }
-  const on = /^#[0-9a-f]{6}$/i.test(color) ? (onFill(color) ?? ON_DARK) : `var(--mt-on-accent)`;
+  const on = /^#[0-9a-f]{6}$/i.test(color)
+    ? contrast(color, ON_LIGHT) >= 4.5
+      ? ON_LIGHT
+      : ON_DARK
+    : "var(--mt-on-primary)";
   return { "--c": color, "--c-fill": color, "--on-c": on };
 }
 
-const NEUTRAL_HEX: Record<MonetTheme, Record<"bg" | "surface" | "surface2" | "border" | "text" | "muted", string>> = {
-  light: {
-    bg: "#f6f3ed",
-    surface: "#fcfaf6",
-    surface2: "#eee9e0",
-    border: "#ddd9d5",
-    text: "#282622",
-    muted: "#6f6860",
-  },
-  dark: {
-    bg: "#1e1d1a",
-    surface: "#272521",
-    surface2: "#302d28",
-    border: "#373531",
-    text: "#eee9df",
-    muted: "#b0a99d",
-  },
-};
-
-const HUE: Record<string, (seed: number) => number> = {
-  primary: (h) => h,
-  secondary: (h) => h + 45,
-  info: (h) => h - 30,
-  success: () => 148,
-  warning: () => 40,
-  danger: () => 12,
-};
-
-const DANGER_HUE = 12;
-const SEMANTIC_SAT: Record<string, number> = { success: 60, warning: 88, danger: 66 };
-
-function hueSat(seed: string, name: string): { h: number; s: number } {
-  const root = seedHsl(seed);
-  const shift = HUE[name];
-  if (!shift) throw new Error(`未知色相: ${name}`);
-  const fallback = name === "primary" ? clamp(root.s * 1.15, 8, 88) : clamp(root.s * 0.9, 6, 82);
-  return { h: shift(root.h), s: SEMANTIC_SAT[name] ?? fallback };
+export function colorCss(theme: ColorTheme, selector: string): string {
+  const tokens = colorTokens(theme);
+  const lines = Object.entries({ ...tokens, ...THEME_SHADOWS[theme] })
+    .map(([name, token]) => `  ${name}: ${token};`)
+    .join("\n");
+  return `${selector} {\n  color-scheme: ${theme};\n${lines}\n}`;
 }
 
-function pickTone(hue: number, sat: number, around: string[], from: number, to: number): string {
-  const step = from < to ? 1 : -1;
-  for (let l = from; step > 0 ? l <= to : l >= to; l += step) {
-    const color = rgbHex(hue, sat, l);
-    if (around.every((rest) => contrast(color, rest) >= MIN_RATIO)) return color;
-  }
-  return rgbHex(hue, sat, to);
+export function semanticColorName(role: string): role is ColorRole {
+  return COLOR_ROLES.includes(role as ColorRole);
 }
 
-export function monetPalette(seed: string = DEFAULT_SEED, theme: MonetTheme = "dark"): MonetPalette {
-  const root = seedHsl(seed);
-  const tint = clamp(root.s / 45, 0, 1);
-  const n = NEUTRAL_HEX[theme];
-  const bg = n.bg;
-  const surface = n.surface;
-  const surface2 = n.surface2;
-  const border = n.border;
-  const text = n.text;
-  const muted = n.muted;
-  const dangerSoft = theme === "dark" ? rgbHex(DANGER_HUE, 30, 13) : rgbHex(DANGER_HUE, 70, 96);
-  const onDark = rgbHex(root.h, 16 * tint, 7);
-  const accent = hexOf(seed);
-  const onAccent = onFill(accent) ?? ON_LIGHT;
-
-  const around = [bg, surface, surface2, dangerSoft, theme === "dark" ? onDark : ON_LIGHT];
-  const inkFor = (hue: number, sat: number) =>
-    pickTone(hue, sat, around, theme === "dark" ? 50 : 55, theme === "dark" ? 88 : 18);
-
-  const fillFor = (hue: number, sat: number, ink: string): { fill: string; on: string } => {
-    const from = theme === "dark" ? 60 : 58;
-    const to = theme === "dark" ? 26 : 34;
-    for (let l = from; l >= to; l -= 1) {
-      const fill = rgbHex(hue, sat, l);
-      const on = theme === "dark" ? (contrast(fill, ON_LIGHT) >= MIN_RATIO ? ON_LIGHT : null) : onFill(fill);
-      if (on) return { fill, on };
-    }
-    const on = onFill(ink);
-    return on ? { fill: ink, on } : { fill: ink, on: theme === "dark" ? ON_DARK : ON_LIGHT };
-  };
-
-  const base: MonetPalette = {
-    "--mt-bg": bg,
-    "--mt-surface": surface,
-    "--mt-surface-2": surface2,
-    "--mt-border": border,
-    "--mt-text": text,
-    "--mt-muted": muted,
-  };
-
-  let primaryFill = accent;
-  let primaryOn = onAccent;
-
-  for (const name of Object.keys(HUE)) {
-    const { h: hue, s: sat } = hueSat(seed, name);
-    const ink = inkFor(hue, sat);
-    const { fill, on } = fillFor(hue, sat, ink);
-    base[`--mt-color-${name}`] = ink;
-    base[`--mt-fill-${name}`] = fill;
-    base[`--mt-on-${name}`] = on;
-    if (name === "primary" && theme === "dark") {
-      primaryFill = fill;
-      primaryOn = on;
-    }
-  }
-
-  base["--mt-color-neutral"] = base["--mt-color-primary"]!;
-  base["--mt-fill-primary"] = primaryFill;
-  base["--mt-fill-neutral"] = primaryFill;
-  base["--mt-on-primary"] = primaryOn;
-  base["--mt-on-neutral"] = primaryOn;
-  base["--mt-accent"] = primaryFill;
-  base["--mt-on-accent"] = primaryOn;
-  base["--mt-color-secondary"] = text;
-  base["--mt-fill-secondary"] = text;
-  base["--mt-on-secondary"] = bg;
-  base["--mt-danger"] = base["--mt-color-danger"]!;
-  base["--mt-danger-soft"] = dangerSoft;
-  return base;
-}
-
-const SCALE_STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
-
-export function monetScale(seed: string, name: string): Array<{ step: number; color: string }> {
-  const { h, s } = hueSat(seed, name);
-  return SCALE_STEPS.map((step, index) => ({ step, color: rgbHex(h, s, 95 - index * 8.2) }));
-}
-
-export function monetCss(seed: string = DEFAULT_SEED, important = false): string {
-  const bang = important ? " !important" : "";
-  const block = (selector: string, theme: MonetTheme) =>
-    `${selector} {\n${Object.entries(monetPalette(seed, theme))
-      .map(([name, value]) => `  ${name}: ${value}${bang};`)
-      .join("\n")}\n}`;
-  return `${block(":root", "dark")}\n\n${block(':root[data-theme="light"]', "light")}`;
-}
-
-export function applyMonet(seed: string = DEFAULT_SEED): void {
-  if (typeof document === "undefined") return;
-  const id = "mt-monet";
-  const tag = (document.getElementById(id) as HTMLStyleElement | null) ?? document.createElement("style");
-  tag.id = id;
-  tag.textContent = monetCss(seed, true);
-  if (!tag.isConnected) document.head.append(tag);
-}
+export type { ColorRole, ColorScaleStep, ColorTokenName, ColorValueName };

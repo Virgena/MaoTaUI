@@ -28,7 +28,7 @@ export class MaoLink extends MaoElement {
     this.classList.toggle("mt-link-external", external);
     this.#syncExternalIcon(external);
     const color = this.getAttribute("color");
-    if (color) this.style.setProperty("--c", `var(--mt-color-${color})`);
+    if (color) this.style.setProperty("--c", `var(--mt-${color}-text)`);
     else this.style.removeProperty("--c");
     this.setAttribute("role", "link");
     this.tabIndex = 0;
@@ -84,9 +84,9 @@ export class MaoCopy extends MaoElement {
       cursor: pointer; white-space: nowrap;
       transition: background var(--mt-dur-fast) var(--mt-ease), border-color var(--mt-dur-fast) var(--mt-ease), color var(--mt-dur-fast) var(--mt-ease);
     }
-    .btn:hover { background: var(--mt-surface-2); border-color: var(--mt-line-strong); }
-    .btn:focus-visible { outline: 2px solid var(--mt-accent); outline-offset: 3px; }
-    .btn.is-copied { color: var(--mt-sage); border-color: var(--mt-sage); background: var(--mt-sage-soft); }
+    .btn:hover { background: var(--mt-surface-2); border-color: var(--mt-border-strong); }
+    .btn:focus-visible { outline: 2px solid var(--mt-primary); outline-offset: 3px; }
+    .btn.is-copied { color: var(--mt-success-text); border-color: var(--mt-success-text); background: var(--mt-success-soft); }
     .ic { display: flex; }
     :host([variant="solid"]) .btn { background: var(--mt-text); border-color: var(--mt-text); color: var(--mt-bg); }
     :host([variant="solid"]) .btn:hover { background: color-mix(in srgb, var(--mt-text) 88%, var(--mt-bg)); }
@@ -121,7 +121,7 @@ export class MaoCopy extends MaoElement {
     const label = this.q(".label");
     const icon = this.q(".ic");
     const color = this.attr("color");
-    if (color) this.style.setProperty("--c", `var(--mt-color-${color})`);
+    if (color) this.style.setProperty("--c", `var(--mt-${color}-text)`);
     else this.style.removeProperty("--c");
     if (label) label.textContent = this.attr("label", "复制");
     if (icon) icon.innerHTML = iconSvg("copy", { size: 14 });
@@ -162,7 +162,7 @@ export class MaoReaction extends MaoElement {
     </button>
   `;
   static override readonly styles = `
-    :host { display: inline-block; font-family: var(--mt-font); --c: var(--mt-color-danger); --c-fill: var(--mt-fill-danger); --on-c: var(--mt-on-danger); }
+    :host { display: inline-block; font-family: var(--mt-font); --c: var(--mt-danger-text); --c-fill: var(--mt-danger); --on-c: var(--mt-on-danger); }
     .btn {
       display: inline-flex; align-items: center; gap: 5px;
       font: inherit; font-family: var(--mt-font); font-size: var(--mt-fs-sm); line-height: 1.3;
@@ -174,7 +174,7 @@ export class MaoReaction extends MaoElement {
     }
     .btn:hover { border-color: var(--c); background: color-mix(in srgb, var(--c-fill) 18%, transparent); }
     .btn:active { transform: scale(0.94); }
-    .btn:focus-visible { outline: 2px solid var(--mt-accent); outline-offset: 3px; }
+    .btn:focus-visible { outline: 2px solid var(--mt-primary); outline-offset: 3px; }
     :host([active]) .btn { background: var(--c-fill); border-color: transparent; color: var(--on-c); font-weight: 600; }
     .ic { display: flex; }
     .count { font-variant-numeric: tabular-nums; }
@@ -202,8 +202,8 @@ export class MaoReaction extends MaoElement {
     const icon = this.q(".ic");
     const count = this.q(".count");
     const color = this.attr("color", "danger");
-    this.style.setProperty("--c", `var(--mt-color-${color})`);
-    this.style.setProperty("--c-fill", `var(--mt-fill-${color})`);
+    this.style.setProperty("--c", `var(--mt-${color}-text)`);
+    this.style.setProperty("--c-fill", `var(--mt-${color})`);
     this.style.setProperty("--on-c", `var(--mt-on-${color})`);
     if (icon) icon.innerHTML = iconSvg(this.attr("icon", "heart"), { size: 14 });
     if (count) count.textContent = this.attr("count");

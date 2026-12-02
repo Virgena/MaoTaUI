@@ -43,7 +43,8 @@ export function currentTheme(root: HTMLElement | null = hasDom() ? document.docu
 }
 
 export function toggleTheme(options: Parameters<typeof applyTheme>[1] = {}): Theme {
-  const next: Theme = currentTheme(options.root ?? null) === "dark" ? "light" : "dark";
+  const root = options.root ?? (hasDom() ? document.documentElement : null);
+  const next: Theme = currentTheme(root) === "dark" ? "light" : "dark";
   applyTheme(next, options);
   return next;
 }

@@ -31,14 +31,14 @@ export class MaoFormItem extends MaoElement {
   static override readonly styles = `
     :host { display: block; font-family: var(--mt-font); }
     .item { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-    .label { display: inline-flex; align-items: baseline; gap: 3px; font-size: var(--mt-fs-xs); color: var(--mt-muted); letter-spacing: 0.02em; }
+    .label { display: inline-flex; align-items: baseline; gap: 3px; font-size: var(--mt-fs-xs); color: var(--mt-text-muted); letter-spacing: 0.02em; }
     .label .text:empty { display: none; }
     .label:has(.text:empty) { display: none; }
-    .req { color: var(--mt-danger); display: none; }
+    .req { color: var(--mt-danger-text); display: none; }
     :host([required]) .req, :host([data-required]) .req { display: inline; }
     .hint, .error { margin: 0; font-size: var(--mt-fs-xs); line-height: 1.5; }
-    .hint { color: var(--mt-faint); }
-    .error { color: var(--mt-danger); display: none; }
+    .hint { color: var(--mt-text-faint); }
+    .error { color: var(--mt-danger-text); display: none; }
     :host([error]) .error { display: block; }
     :host([error]) .hint { display: none; }
     .hint:empty { display: none; }

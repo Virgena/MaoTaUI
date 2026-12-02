@@ -141,7 +141,7 @@ export class MaoDropdown extends MaoElement {
       padding: 4px;
       border: 1px solid var(--mt-border);
       border-radius: var(--mt-radius-md);
-      background: var(--mt-surface);
+      background: var(--mt-surface-1);
       box-shadow: var(--mt-shadow-overlay);
       display: none;
     }
@@ -242,7 +242,7 @@ export class MaoDrawer extends MaoElement {
       max-height: 100%;
       margin: 0 0 0 auto;
       padding: 0; border: 0; border-radius: 0;
-      background: var(--mt-surface); color: var(--mt-text);
+      background: var(--mt-surface-1); color: var(--mt-text);
       box-shadow: var(--mt-shadow-overlay);
       overflow: hidden;
     }
@@ -265,11 +265,11 @@ export class MaoDrawer extends MaoElement {
     .title:empty { display: none; }
     .close {
       appearance: none; border: 0; background: transparent;
-      color: var(--mt-muted); cursor: pointer; padding: 4px; line-height: 0;
+      color: var(--mt-text-muted); cursor: pointer; padding: 4px; line-height: 0;
       border-radius: var(--mt-radius-sm);
     }
     .close:hover { color: var(--mt-text); background: var(--mt-surface-2); }
-    .close:focus-visible { outline: 2px solid var(--mt-accent); outline-offset: 2px; }
+    .close:focus-visible { outline: 2px solid var(--mt-primary); outline-offset: 2px; }
     .body { flex: 1; min-height: 0; overflow: auto; padding: 20px; color: var(--mt-text); font-size: var(--mt-fs-md); line-height: var(--mt-lh); }
     .foot { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--mt-border); }
     .foot:not(:has(slot[name="actions"]::slotted(*))) { display: none; }

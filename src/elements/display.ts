@@ -34,7 +34,7 @@ export class MaoBadge extends MaoElement {
   protected override update(): void {
     const tone = this.attr("tone", "neutral");
     this.classList.add("mt-badge");
-    ["accent", "danger", "sage", "blue", "solid"].forEach((token) =>
+    ["primary", "secondary", "info", "success", "warning", "danger", "neutral", "solid"].forEach((token) =>
       this.classList.toggle(`mt-badge-${token}`, token === tone),
     );
   }
@@ -50,7 +50,9 @@ export class MaoAvatar extends MaoElement {
     const size = this.attr("size", "md");
     this.classList.add("mt-avatar");
     ["sm", "lg"].forEach((token) => this.classList.toggle(`mt-avatar-${token}`, token === size));
-    ["sage", "blue", "accent"].forEach((token) => this.classList.toggle(`mt-avatar-${token}`, token === this.attr("tone")));
+    ["primary", "secondary", "info", "success", "warning", "danger", "neutral"].forEach((token) =>
+      this.classList.toggle(`mt-avatar-${token}`, token === this.attr("tone")),
+    );
 
     const src = this.getAttribute("src");
     if (src) this.style.setProperty("--mt-avatar-src", `url("${src.replace(/"/g, "%22")}")`);
@@ -80,7 +82,7 @@ export class MaoNotice extends MaoElement {
       padding: 12px 14px;
       border: 1px solid var(--mt-border);
       border-radius: var(--mt-radius-sm);
-      background: var(--mt-surface);
+      background: var(--mt-surface-1);
       color: var(--mt-text);
       font-family: var(--mt-font);
       font-size: var(--mt-fs-sm);
@@ -92,10 +94,13 @@ export class MaoNotice extends MaoElement {
     }
     .title { font-weight: 600; line-height: 1.4; }
     .title:empty { display: none; }
-    :host([tone="sage"]) { background: var(--mt-sage-soft); border-color: transparent; color: var(--mt-sage); }
-    :host([tone="blue"]) { background: var(--mt-blue-soft); border-color: transparent; color: var(--mt-blue); }
-    :host([tone="accent"]) { background: var(--mt-accent-soft); border-color: transparent; color: var(--mt-color-primary); }
-    :host([tone="danger"]) { background: var(--mt-danger-soft); border-color: transparent; color: var(--mt-danger); }
+    :host([tone="primary"]) { background: var(--mt-primary-soft); border-color: transparent; color: var(--mt-primary-text); }
+    :host([tone="secondary"]) { background: var(--mt-secondary-soft); border-color: transparent; color: var(--mt-secondary-text); }
+    :host([tone="info"]) { background: var(--mt-info-soft); border-color: transparent; color: var(--mt-info-text); }
+    :host([tone="success"]) { background: var(--mt-success-soft); border-color: transparent; color: var(--mt-success-text); }
+    :host([tone="warning"]) { background: var(--mt-warning-soft); border-color: transparent; color: var(--mt-warning-text); }
+    :host([tone="danger"]) { background: var(--mt-danger-soft); border-color: transparent; color: var(--mt-danger-text); }
+    :host([tone="neutral"]) { background: var(--mt-neutral-soft); border-color: transparent; color: var(--mt-neutral-text); }
   `;
 
   static get observedAttributes(): string[] {
@@ -108,10 +113,10 @@ export class MaoNotice extends MaoElement {
     const tone = this.attr("tone", "info");
     const marks: Record<string, string> = {
       info: "info",
-      sage: "check",
       success: "check",
-      blue: "info",
-      accent: "star",
+      primary: "star",
+      secondary: "sparkles",
+      neutral: "circle",
       danger: "triangle-alert",
       warning: "triangle-alert",
     };
@@ -128,18 +133,16 @@ export class MaoProgress extends MaoElement {
     <div class="track" part="track"><div class="bar" part="bar"></div></div>
   `;
   static override readonly styles = `
-    :host { display: block; font-family: var(--mt-font); font-size: var(--mt-fs-sm); color: var(--mt-muted); }
+    :host { display: block; font-family: var(--mt-font); font-size: var(--mt-fs-sm); color: var(--mt-text-muted); }
     .head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
     .head:not(:has(.label:not(:empty))) { display: none; }
     .value { color: var(--mt-text); font-variant-numeric: tabular-nums; }
     .track { height: 7px; overflow: hidden; border-radius: var(--mt-radius-pill); background: var(--mt-surface-2); }
-    .bar { height: 100%; width: 0; border-radius: inherit; background: var(--mt-accent); transition: width var(--mt-dur) var(--mt-ease); }
-    :host([tone="sage"]) .bar { background: var(--mt-sage); }
-    :host([tone="blue"]) .bar { background: var(--mt-blue); }
+    .bar { height: 100%; width: 0; border-radius: inherit; background: var(--mt-progress-color, var(--mt-primary)); transition: width var(--mt-dur) var(--mt-ease); }
   `;
 
   static get observedAttributes(): string[] {
-    return ["value", "max", "label", "show-value"];
+    return ["value", "max", "label", "show-value", "tone"];
   }
 
   protected override update(): void {
@@ -149,6 +152,8 @@ export class MaoProgress extends MaoElement {
     const label = this.q(".label");
     const valueNode = this.q(".value");
     const bar = this.q<HTMLElement>(".bar");
+    const tone = this.attr("tone", "primary");
+    this.style.setProperty("--mt-progress-color", `var(--mt-${tone})`);
     if (label) label.textContent = this.attr("label");
     if (valueNode) valueNode.textContent = this.bool("show-value") ? `${Math.round(percent)}%` : "";
     if (bar) bar.style.width = `${percent}%`;
@@ -170,15 +175,15 @@ export class MaoMetric extends MaoElement {
   `;
   static override readonly styles = `
     :host { display: flex; flex-direction: column; gap: 2px; font-family: var(--mt-font); }
-    .label { color: var(--mt-muted); font-size: var(--mt-fs-xs); }
+    .label { color: var(--mt-text-muted); font-size: var(--mt-fs-xs); }
     .value { font-size: var(--mt-fs-2xl); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-    .trend { color: var(--mt-sage); font-size: var(--mt-fs-xs); }
+    .trend { color: var(--mt-success-text); font-size: var(--mt-fs-xs); }
     .trend:empty { display: none; }
-    :host([tone="danger"]) .trend { color: var(--mt-danger); }
+    :host([tone="danger"]) .trend { color: var(--mt-danger-text); }
   `;
 
   static get observedAttributes(): string[] {
-    return ["label", "value", "trend"];
+    return ["label", "value", "trend", "tone"];
   }
 
   protected override update(): void {
@@ -201,23 +206,23 @@ export class MaoMiniChart extends MaoElement {
   static override readonly styles = `
     :host { display: block; font-family: var(--mt-font); }
     .bars { display: flex; align-items: flex-end; gap: 6px; height: 58px; }
-    .bar { flex: 1; min-width: 4px; height: var(--mt-bar, 0%); border-radius: var(--mt-radius-sm) var(--mt-radius-sm) 3px 3px; background: var(--mt-sage-soft); transition: height var(--mt-dur) var(--mt-ease); }
-    .bar.is-on { background: var(--mt-sage); }
-    :host([tone="blue"]) .bar { background: var(--mt-blue-soft); }
-    :host([tone="blue"]) .bar.is-on { background: var(--mt-blue); }
-    :host([tone="accent"]) .bar { background: var(--mt-accent-soft); }
-    :host([tone="accent"]) .bar.is-on { background: var(--mt-accent); }
-    .axis { display: flex; justify-content: space-between; margin-top: 8px; color: var(--mt-faint); font-size: var(--mt-fs-xs); }
+    :host { --mt-chart-color: var(--mt-success); --mt-chart-soft: var(--mt-success-soft); }
+    .bar { flex: 1; min-width: 4px; height: var(--mt-bar, 0%); border-radius: var(--mt-radius-sm) var(--mt-radius-sm) 3px 3px; background: var(--mt-chart-soft); transition: height var(--mt-dur) var(--mt-ease); }
+    .bar.is-on { background: var(--mt-chart-color); }
+    .axis { display: flex; justify-content: space-between; margin-top: 8px; color: var(--mt-text-faint); font-size: var(--mt-fs-xs); }
     .axis:not(:has(.axis-label:not(:empty), .axis-unit:not(:empty))) { display: none; }
   `;
 
   static get observedAttributes(): string[] {
-    return ["values", "active", "label", "unit"];
+    return ["values", "active", "label", "unit", "tone"];
   }
 
   protected override update(): void {
     const bars = this.q(".bars");
     if (!bars) return;
+    const tone = this.attr("tone", "success");
+    this.style.setProperty("--mt-chart-color", `var(--mt-${tone})`);
+    this.style.setProperty("--mt-chart-soft", `var(--mt-${tone}-soft)`);
     const values = this.attr("values")
       .split(",")
       .map((part) => Number(part.trim()))

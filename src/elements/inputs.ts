@@ -5,43 +5,43 @@ import { iconSvg } from "../core/icons.ts";
 const FIELD_STYLES = `
   :host { display: block; font-family: var(--mt-font); }
   .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-  .label { font-size: var(--mt-fs-xs); color: var(--mt-muted); letter-spacing: 0.02em; }
+  .label { font-size: var(--mt-fs-xs); color: var(--mt-text-muted); letter-spacing: 0.02em; }
   .label:empty { display: none; }
-  .hint { font-size: var(--mt-fs-xs); color: var(--mt-faint); }
+  .hint { font-size: var(--mt-fs-xs); color: var(--mt-text-faint); }
   .hint:empty { display: none; }
   .control {
     box-sizing: border-box; width: 100%;
     font: inherit; font-family: var(--mt-font); font-size: var(--mt-fs-md);
-    color: var(--mt-text); background: var(--mt-surface);
+    color: var(--mt-text); background: var(--mt-surface-1);
     border: 1px solid var(--mt-border); border-radius: var(--mt-radius-sm);
     padding: 9px 12px; min-width: 0;
     transition: border-color var(--mt-dur-fast) var(--mt-ease);
   }
-  .control::placeholder { color: var(--mt-faint); }
-  .control:focus-visible { outline: 2px solid color-mix(in srgb, var(--mt-accent) 40%, transparent); border-color: var(--mt-accent); }
-  .control[aria-invalid="true"] { border-color: var(--mt-danger); }
+  .control::placeholder { color: var(--mt-text-faint); }
+  .control:focus-visible { outline: 2px solid color-mix(in srgb, var(--mt-primary) 40%, transparent); border-color: var(--mt-primary); }
+  .control[aria-invalid="true"] { border-color: var(--mt-danger-text); }
   .control:disabled { opacity: 0.55; cursor: not-allowed; }
   .wrap { position: relative; display: block; min-width: 0; }
   .prefix {
     position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
-    display: none; color: var(--mt-faint); line-height: 0; pointer-events: none;
+    display: none; color: var(--mt-text-faint); line-height: 0; pointer-events: none;
   }
   .clear {
     position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
     display: none; place-items: center;
     width: 20px; height: 20px; padding: 0;
     border: 0; border-radius: 50%;
-    background: transparent; color: var(--mt-faint);
+    background: transparent; color: var(--mt-text-faint);
     cursor: pointer; line-height: 0;
   }
   .clear:hover { color: var(--mt-text); background: var(--mt-surface-2); }
-  .clear:focus-visible { outline: 2px solid var(--mt-accent); outline-offset: 2px; }
+  .clear:focus-visible { outline: 2px solid var(--mt-primary); outline-offset: 2px; }
   .wrap.has-icon .prefix { display: block; }
   .wrap.has-icon .control { padding-left: 34px; }
   .wrap.has-clear .control { padding-right: 30px; }
   .wrap.has-clear.has-value .clear { display: grid; }
   .foot { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-  .count { margin-left: auto; font-size: var(--mt-fs-xs); color: var(--mt-faint); font-variant-numeric: tabular-nums; }
+  .count { margin-left: auto; font-size: var(--mt-fs-xs); color: var(--mt-text-faint); font-variant-numeric: tabular-nums; }
   :host(:not([show-count])) .count { display: none; }
 `;
 
@@ -494,21 +494,21 @@ export class MaoSwitch extends MaoElement {
     .track {
       position: relative; display: inline-block; flex: none;
       width: 38px; height: 22px; padding: 0;
-      border: 1px solid var(--mt-line-strong);
+      border: 1px solid var(--mt-border-strong);
       border-radius: var(--mt-radius-pill);
       background: var(--mt-surface-2);
       cursor: pointer;
       transition: background var(--mt-dur) var(--mt-ease), border-color var(--mt-dur) var(--mt-ease);
     }
-    .track:focus-visible { outline: 2px solid var(--mt-accent); outline-offset: 3px; }
+    .track:focus-visible { outline: 2px solid var(--mt-primary); outline-offset: 3px; }
     .thumb {
       position: absolute; top: 2px; left: 2px;
       width: 16px; height: 16px; border-radius: 50%;
-      background: var(--mt-surface);
+      background: var(--mt-surface-1);
       box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
       transition: transform var(--mt-dur) var(--mt-ease);
     }
-    :host([checked]) .track { background: var(--mt-sage); border-color: var(--mt-sage); }
+    :host([checked]) .track { background: var(--mt-success); border-color: var(--mt-success); }
     :host([checked]) .thumb { transform: translateX(16px); }
     :host([size="sm"]) .track { width: 32px; height: 19px; }
     :host([size="sm"]) .thumb { width: 13px; height: 13px; }
@@ -587,15 +587,15 @@ export class MaoCheckbox extends MaoElement {
     .box {
       display: grid; place-items: center; flex: none;
       width: 17px; height: 17px;
-      border: 1px solid var(--mt-line-strong);
+      border: 1px solid var(--mt-border-strong);
       border-radius: 5px;
-      background: var(--mt-surface);
-      color: var(--mt-on-accent);
+      background: var(--mt-surface-1);
+      color: var(--mt-on-primary);
       transition: background var(--mt-dur-fast) var(--mt-ease), border-color var(--mt-dur-fast) var(--mt-ease);
     }
-    :host([checked]) .box { background: var(--mt-accent); border-color: var(--mt-accent); }
-    :host([indeterminate]) .box { background: var(--mt-accent); border-color: var(--mt-accent); }
-    .native:focus-visible ~ .box { outline: 2px solid var(--mt-accent); outline-offset: 3px; }
+    :host([checked]) .box { background: var(--mt-primary); border-color: var(--mt-primary); }
+    :host([indeterminate]) .box { background: var(--mt-primary); border-color: var(--mt-primary); }
+    .native:focus-visible ~ .box { outline: 2px solid var(--mt-primary); outline-offset: 3px; }
     :host([disabled]) .root { opacity: 0.5; cursor: not-allowed; }
     .text:empty { display: none; }
   `;

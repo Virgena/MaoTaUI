@@ -23,7 +23,7 @@ export class MaoCard extends MaoElement {
     this.classList.toggle("mt-card-clickable", this.bool("clickable") || this.hasAttribute("href"));
     this.classList.toggle("mt-card-transparent", this.bool("transparent"));
     const color = this.getAttribute("color");
-    if (color) this.style.setProperty("--c", `var(--mt-color-${color})`);
+    if (color) this.style.setProperty("--c", `var(--mt-${color})`);
     else this.style.removeProperty("--c");
     if (this.hasAttribute("href")) {
       this.setAttribute("role", "link");
@@ -48,9 +48,9 @@ export class MaoHeader extends MaoElement {
     :host { display: block; font-family: var(--mt-font); }
     .row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
     .title { font-weight: 600; line-height: var(--mt-lh-tight); letter-spacing: -0.01em; }
-    .desc { margin: 4px 0 0; color: var(--mt-muted); font-size: var(--mt-fs-sm); }
+    .desc { margin: 4px 0 0; color: var(--mt-text-muted); font-size: var(--mt-fs-sm); }
     .desc:empty { display: none; }
-    .end { flex: none; color: var(--mt-muted); font-size: var(--mt-fs-sm); }
+    .end { flex: none; color: var(--mt-text-muted); font-size: var(--mt-fs-sm); }
     :host([level="1"]) .title { font-size: var(--mt-fs-2xl); }
     :host([level="2"]) .title, :host(:not([level])) .title { font-size: var(--mt-fs-xl); }
     :host([level="3"]) .title { font-size: var(--mt-fs-lg); }
@@ -198,7 +198,7 @@ export class MaoChip extends MaoElement {
   };
 }
 
-/** `<mao-scroll-shadow>`：shadow DOM 滚动容器，边缘用渐变提示。 */
+/** `<mao-scroll-shadow>`：shadow DOM 滚动容器，边缘用阴影提示。 */
 export class MaoScrollShadow extends MaoElement {
   static override readonly mode = "shadow" as const;
   static override readonly shadowHTML = `
@@ -228,11 +228,11 @@ export class MaoScrollShadow extends MaoElement {
     :host([scrollbar="thin"]) .viewport::-webkit-scrollbar-thumb { border-radius: 999px; background: var(--mt-border); }
     .edge { position: absolute; z-index: 1; pointer-events: none; opacity: 0; transition: opacity var(--mt-dur-fast) var(--mt-ease); }
     :host(:not([axis="vertical"])) .edge { top: 0; bottom: 0; width: var(--mt-shadow-size); }
-    :host(:not([axis="vertical"])) .edge.start { left: 0; background: linear-gradient(to right, var(--mt-shadow-color), transparent); }
-    :host(:not([axis="vertical"])) .edge.end { right: 0; background: linear-gradient(to left, var(--mt-shadow-color), transparent); }
+    :host(:not([axis="vertical"])) .edge.start { left: 0; box-shadow: 14px 0 20px -14px var(--mt-shadow-color); }
+    :host(:not([axis="vertical"])) .edge.end { right: 0; box-shadow: -14px 0 20px -14px var(--mt-shadow-color); }
     :host([axis="vertical"]) .edge { left: 0; right: 0; height: var(--mt-shadow-size); }
-    :host([axis="vertical"]) .edge.start { top: 0; background: linear-gradient(to bottom, var(--mt-shadow-color), transparent); }
-    :host([axis="vertical"]) .edge.end { bottom: 0; background: linear-gradient(to top, var(--mt-shadow-color), transparent); }
+    :host([axis="vertical"]) .edge.start { top: 0; box-shadow: 0 14px 20px -14px var(--mt-shadow-color); }
+    :host([axis="vertical"]) .edge.end { bottom: 0; box-shadow: 0 -14px 20px -14px var(--mt-shadow-color); }
     :host([data-edge-start]) .edge.start { opacity: 1; }
     :host([data-edge-end]) .edge.end { opacity: 1; }
   `;
@@ -333,7 +333,7 @@ export class MaoDialog extends MaoElement {
       width: min(440px, calc(100vw - 32px));
       padding: 0; border: 1px solid var(--mt-border);
       border-radius: var(--mt-radius-xl);
-      background: var(--mt-surface); color: var(--mt-text);
+      background: var(--mt-surface-1); color: var(--mt-text);
       box-shadow: var(--mt-shadow-overlay);
     }
     :host([size="sm"]) dialog { width: min(360px, calc(100vw - 32px)); }
@@ -345,12 +345,12 @@ export class MaoDialog extends MaoElement {
     .title:empty { display: none; }
     .close {
       appearance: none; border: 0; background: transparent;
-      color: var(--mt-muted); cursor: pointer; padding: 2px 6px;
+      color: var(--mt-text-muted); cursor: pointer; padding: 2px 6px;
       line-height: 0; border-radius: var(--mt-radius-sm);
     }
     .close:hover { color: var(--mt-text); background: var(--mt-surface-2); }
-    .close:focus-visible { outline: 2px solid var(--mt-accent); outline-offset: 2px; }
-    .body { color: var(--mt-muted); font-size: var(--mt-fs-md); line-height: var(--mt-lh); }
+    .close:focus-visible { outline: 2px solid var(--mt-primary); outline-offset: 2px; }
+    .body { color: var(--mt-text-muted); font-size: var(--mt-fs-md); line-height: var(--mt-lh); }
     .foot { display: flex; justify-content: flex-end; gap: 8px; }
     .foot:not(:has(slot[name="actions"]::slotted(*))) { display: none; }
   `;

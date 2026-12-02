@@ -28,7 +28,7 @@ export class MaoPagination extends MaoElement {
   static override readonly styles = `
     :host {
       display: flex; align-items: center; gap: 6px;
-      font-family: var(--mt-font); font-size: var(--mt-fs-sm); color: var(--mt-muted);
+      font-family: var(--mt-font); font-size: var(--mt-fs-sm); color: var(--mt-text-muted);
     }
     .pages { display: flex; align-items: center; gap: 4px; }
     .step, .page {
@@ -43,8 +43,8 @@ export class MaoPagination extends MaoElement {
     .step:hover:not(:disabled), .page:hover:not(.is-on) { background: var(--mt-surface-2); color: var(--mt-text); }
     .step:disabled { opacity: 0.4; cursor: not-allowed; }
     .page.is-on { background: var(--mt-text); border-color: var(--mt-text); color: var(--mt-bg); font-weight: 500; }
-    .page:focus-visible, .step:focus-visible { outline: 2px solid var(--mt-accent); outline-offset: 2px; }
-    .gap { display: inline-grid; place-items: center; min-width: 20px; height: 28px; color: var(--mt-faint); }
+    .page:focus-visible, .step:focus-visible { outline: 2px solid var(--mt-primary); outline-offset: 2px; }
+    .gap { display: inline-grid; place-items: center; min-width: 20px; height: 28px; color: var(--mt-text-faint); }
     .sizes { display: flex; align-items: center; gap: 6px; margin-left: 4px; }
     :host([simple]) .pages { display: none; }
   `;
@@ -148,7 +148,7 @@ export class MaoDescriptionsItem extends MaoElement {
   `;
   static override readonly styles = `
     :host { display: flex; align-items: baseline; gap: 10px; min-width: 0; font-family: var(--mt-font); font-size: var(--mt-fs-sm); }
-    .label { flex: none; color: var(--mt-muted); }
+    .label { flex: none; color: var(--mt-text-muted); }
     .label:empty { display: none; }
     .value { min-width: 0; color: var(--mt-text); word-break: break-word; }
   `;

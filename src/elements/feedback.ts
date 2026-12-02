@@ -30,7 +30,7 @@ export class MaoToast extends MaoElement {
       padding: 12px 14px;
       border: 1px solid var(--mt-border);
       border-radius: var(--mt-radius-md);
-      background: var(--mt-surface);
+      background: var(--mt-surface-1);
       box-shadow: var(--mt-shadow-overlay);
       color: var(--mt-text);
       font-family: var(--mt-font);
@@ -39,20 +39,20 @@ export class MaoToast extends MaoElement {
       animation: mt-toast-in var(--mt-dur) var(--mt-ease);
     }
     @keyframes mt-toast-in { from { opacity: 0; transform: translateY(6px); } }
-    .mark { display: grid; place-items: center; width: 18px; height: 18px; margin-top: 1px; color: var(--mt-muted); }
+    .mark { display: grid; place-items: center; width: 18px; height: 18px; margin-top: 1px; color: var(--mt-text-muted); }
     .title { font-weight: 600; line-height: 1.4; }
     .title:empty { display: none; }
     .content:empty { display: none; }
     .close {
       appearance: none; border: 0; background: transparent; padding: 0 2px;
-      color: var(--mt-faint); cursor: pointer; line-height: 0; border-radius: var(--mt-radius-sm);
+      color: var(--mt-text-faint); cursor: pointer; line-height: 0; border-radius: var(--mt-radius-sm);
     }
     .close:hover { color: var(--mt-text); }
-    .close:focus-visible { outline: 2px solid var(--mt-accent); outline-offset: 2px; }
+    .close:focus-visible { outline: 2px solid var(--mt-primary); outline-offset: 2px; }
     :host(:not([closable])) .close { display: none; }
-    :host([tone="success"]) .mark { color: var(--mt-sage); }
-    :host([tone="warning"]) .mark { color: var(--mt-color-warning); }
-    :host([tone="danger"]) .mark { color: var(--mt-danger); }
+    :host([tone="success"]) .mark { color: var(--mt-success-text); }
+    :host([tone="warning"]) .mark { color: var(--mt-warning-text); }
+    :host([tone="danger"]) .mark { color: var(--mt-danger-text); }
   `;
 
   static get observedAttributes(): string[] {
@@ -99,14 +99,14 @@ export class MaoSpinner extends MaoElement {
   static override readonly styles = `
     :host {
       display: inline-flex; align-items: center; gap: 8px;
-      font-family: var(--mt-font); font-size: var(--mt-fs-sm); color: var(--mt-muted);
+      font-family: var(--mt-font); font-size: var(--mt-fs-sm); color: var(--mt-text-muted);
     }
     .ring {
       display: block; flex: none;
       box-sizing: border-box;
       width: 1em; height: 1em;
       border: 2px solid var(--mt-border);
-      border-top-color: var(--mt-accent);
+      border-top-color: var(--mt-primary);
       border-radius: 50%;
       animation: mt-spin 720ms linear infinite;
       font-size: 16px;
@@ -116,7 +116,7 @@ export class MaoSpinner extends MaoElement {
     :host([size="lg"]) .ring { font-size: 28px; }
     .label:empty { display: none; }
     @media (prefers-reduced-motion: reduce) {
-      .ring { animation: none; border-top-color: var(--mt-accent); }
+      .ring { animation: none; border-top-color: var(--mt-primary); }
     }
   `;
 
@@ -143,7 +143,7 @@ export class MaoSkeleton extends MaoElement {
     :host { display: block; font-family: var(--mt-font); }
     :host {
       --mt-skeleton-base: var(--mt-surface-2);
-      --mt-skeleton-hi: color-mix(in srgb, var(--mt-surface) 70%, var(--mt-surface-2));
+      --mt-skeleton-hi: color-mix(in srgb, var(--mt-surface-1) 70%, var(--mt-surface-2));
     }
     :host { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; }
     .avatar {
@@ -160,12 +160,13 @@ export class MaoSkeleton extends MaoElement {
     .line:last-child { width: 62%; }
     :host([block]) .line, :host([block]) .lines { height: 100%; }
     :host([animated]) .line, :host([animated]) .avatar {
-      background-image: linear-gradient(90deg, transparent, var(--mt-skeleton-hi), transparent);
-      background-size: 200% 100%;
       background-color: var(--mt-skeleton-base);
-      animation: mt-skeleton 1.4s ease-in-out infinite;
+      animation: mt-skeleton 1.4s ease-in-out infinite alternate;
     }
-    @keyframes mt-skeleton { from { background-position: 140% 0; } to { background-position: -40% 0; } }
+    @keyframes mt-skeleton {
+      from { background-color: var(--mt-skeleton-base); }
+      to { background-color: var(--mt-skeleton-hi); }
+    }
     @media (prefers-reduced-motion: reduce) {
       :host([animated]) .line, :host([animated]) .avatar { animation: none; }
     }
@@ -202,13 +203,13 @@ export class MaoEmpty extends MaoElement {
     :host {
       display: flex; flex-direction: column; align-items: center; gap: 6px;
       padding: 28px 16px; text-align: center;
-      font-family: var(--mt-font); color: var(--mt-muted);
+      font-family: var(--mt-font); color: var(--mt-text-muted);
     }
     .mark {
       display: grid; place-items: center;
       width: 44px; height: 44px; margin-bottom: 4px;
       border-radius: 50%;
-      background: var(--mt-surface-2); color: var(--mt-faint);
+      background: var(--mt-surface-2); color: var(--mt-text-faint);
     }
     .title { color: var(--mt-text); font-size: var(--mt-fs-md); font-weight: 600; }
     .title:empty { display: none; }

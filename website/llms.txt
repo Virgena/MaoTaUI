@@ -1,0 +1,129 @@
+# MaoTaUI
+
+> MaoTaUI is a framework-agnostic UI component library based on Web Components. It features 41 custom elements, 7 semantic color sets, the complete Lucide icon collection, and customizable CSS tokens. It is compatible with native HTML, React, Vue, Svelte, and server-side rendered (SSR) applications.
+
+
+Source Code: [GitHub](https://github.com/YxlaGyb/MaoTaUI)
+
+## Key Rules
+
+- Install the package and import `maotaui` at your application's entry point, followed by `maotaui/styles.css`. The former registers all custom elements, while the latter provides tokens, fonts, and base styles.
+- Elements can be used directly in any framework—for example: `<mao-button color="primary">Save</mao-button>`. Avoid creating additional wrapper components (e.g., React/Vue wrappers) unless strictly required by your business logic.
+- Attributes follow standard HTML conventions: the presence of a boolean attribute signifies `true` (remove the attribute to set it to `false`), while numeric and JSON-based attributes are passed as strings.
+- For `mao-select` (the `options` attribute) and `mao-form-item` (the `rules` attribute), you must provide a valid JSON string. Invalid JSON will trigger a warning and default to an empty value.
+- MaoTaUI events use the `mt-*` prefix. These are `CustomEvent` instances that bubble and propagate through the Shadow DOM; retrieve values ​​via `event.detail`. Standard click interactions should continue to use the native `click` event.
+- Input-related components utilize `FormAssociated` / `ElementInternals` to integrate with native HTML forms. They support attributes such as `name`, `required`, and `disabled`, and can also be managed via `mao-form` for unified validation and data retrieval.
+- All colors are defined via semantic tokens. Do not hardcode colors used within the components; instead, override the theme by adjusting the `--mt-*` CSS variables.
+- Switch themes by setting `data-theme="light"` or `data-theme="dark"` on the `<html>` element. You can also manage themes using the provided utility functions: `applyTheme()`, `toggleTheme()`, and `resolveTheme()`. - Icons are sourced from the built-in Lucide registry; no network requests are made at runtime. Unknown icon names will not render a valid SVG; use `ICON_NAMES` or `hasIcon()` to validate names.
+- For standard links, prefer using the native `<a class="mt-link">`. Both `mao-link` and `mao-button` (when provided with an `href`) perform navigation via `window.location` rather than acting as crawlable native anchor tags.
+- Do not rely on nodes internal to the Shadow DOM. Use attributes, slots, `part` selectors, public instance methods, and `mt-*` events as integration boundaries.
+- User input should be placed within plain text or the default slot. The components do not include a general-purpose HTML sanitizer; do not treat unsanitized third-party HTML as trusted content. ## Installation
+
+```bash
+pnpm add maotaui
+```
+
+```ts
+import "maotaui";
+import "maotaui/styles.css";
+```
+
+Minimal page example:
+
+```html
+<mao-card bordered>
+<mao-form>
+<mao-form-item name="project" label="Project Name">
+<mao-text-field name="project" placeholder="MaoTaUI"></mao-text-field>
+</mao-form-item>
+<mao-button color="primary" type="submit">Save</mao-button>
+</mao-form>
+</mao-card>
+```
+
+Listening for events:
+
+```ts
+import { on, toast } from "maotaui";
+
+const field = document.querySelector("mao-text-field");
+on(field!, "mt-input", ({ detail }) => {
+console.log(detail.name, detail.value);
+});
+
+const form = document.querySelector("mao-form");
+on(form!, "mt-submit", ({ detail }) => {
+toast({ tone: "success", content: "Saved" });
+console.log(detail.values);
+});
+```
+
+Theming:
+
+```ts
+import { applyTheme, toggleTheme } from "maotaui";
+
+applyTheme("dark");
+const next = toggleTheme();
+```
+
+## Package Exports
+
+- `maotaui`: The main entry point; exports core APIs, element classes, and `defineMaoElements()`, while automatically registering elements in the browser.
+- `maotaui/core`: Core functions and types, excluding element registration.
+- `maotaui/icons`: Built-in icon paths, names, and SVG generation utilities.
+- `maotaui/registry`: Component metadata, including tags, attributes, events, slots, and examples.
+- `maotaui/styles.css`: Design tokens, fonts, base component styles, and shared styles for Shadow DOM. - `maotaui/tokens.json`: Token file in DTCG format.
+
+## Documentation
+
+- [Colors & Tokens](/#/colors): Semantic colors, light/dark themes, contrast, spacing, typography, and motion tokens.
+- [Action Components](/#/button): Buttons, button groups, links, copy-to-clipboard, and like/favorite actions.
+- [Input Components](/#/fields): Text inputs, textareas, selectors, switches, checkboxes, and checkbox groups.
+- [Forms](/#/form): Form validation, submission, resetting, and error focus.
+- [Display Components](/#/icon): Icons, logos, avatars, progress indicators, metrics, charts, branding, and description lists.
+- [Feedback Components](/#/feedback): Toasts, confirmation dialogs, loading states, skeleton screens, notifications, modals, and drawers.
+- [Navigation Components](/#/segmented): Segmented controls, tabs, menus, dropdowns, and pagination.
+- [Layout Components](/#/card): Headings, cards, dividers, and scroll shadows.
+
+## Components
+
+### Actions
+
+- `<mao-button>` [Docs](/#/button): Basic action button. Common props: `color`, `variant`, `size`, `loading`, `disabled`, `href`, `block`, `icon`; uses the native `click` event.
+- `<mao-button-group>` [Docs](/#/buttongroup): Groups adjacent buttons; supports `orientation="horizontal|vertical"`.
+- `<mao-link>` [Docs](/#/link): Text-based link. Props: `href`, `target`, `color`, `underline`, `size`, `external`; uses the native `click` event.
+- `<mao-copy>` [Docs](/#/copy): Copies text and displays a success state. Props: `text`, `label`, `copied-label`, `color`, `variant`, `size`, `disabled`; dispatches an `mt-copy` event upon success. - `<mao-reaction>` [Documentation](/#/reaction): A toggleable button for likes or reactions, featuring a counter. Supports `active`, `count`, `icon`, `color`, `size`, and `label` properties. Emits an `mt-change` event upon toggling.
+
+### Input and Forms
+
+- `<mao-text-field>` [Documentation](/#/fields): A single-line form input. Supports `label`, `hint`, `value`, `placeholder`, `type`, `name`, `required`, `disabled`, `readonly`, `invalid`, `autocomplete`, `maxlength`, `show-count`, `clearable`, and `icon`. Emits an `mt-input` event during input.
+- `<mao-text-area>` [Documentation](/#/fields): A multi-line form input. Supports `rows`, `maxlength`, `show-count`, and standard field attributes. Emits an `mt-input` event during input.
+- `<mao-select>` [Documentation](/#/fields): A form-associated dropdown selector. Uses a JSON array of objects—`[{ "value": "...", "label": "..." }]`—for `options`. Emits an `mt-change` event when the selection changes.
+- `<mao-switch>` [Documentation](/#/switch): A form-associated toggle switch. Supports `checked`, `disabled`, `name`, `value`, and `size`. Emits an `mt-change` event when the state changes.
+- `<mao-checkbox>` [Documentation](/#/fields): A form-associated checkbox. Supports `checked`, `indeterminate`, `disabled`, `name`, and `value`. Emits an `mt-change` event when the state changes.
+- `<mao-checkbox-group>` [Documentation](/#/form): A group for multiple checkboxes. The value is represented as a comma-separated string, with an additional `value` getter/setter that handles data as a `string[]` array. Emits an `mt-change` event when the selection changes.
+- `<mao-form>` [Documentation](/#/form): A container for collecting named form fields. Public methods: `getValues()`, `validate()`, `clearErrors()`, `submit()`, and `reset()`; dispatches `mt-submit` or `mt-invalid` events.
+- `<mao-form-item>` [Documentation](/#/form): A container for field labels, hints, errors, and validation rules; supports `name`, `label`, `hint`, `rules`, `required`, and `error`.
+
+Supported form rules: `required`, `minLength`, `maxLength`, `pattern`, `email`, `oneOf`, `min`, and `max`.
+
+```html
+<mao-form>
+<mao-form-item
+name="email"
+label="Email"
+rules='[{"rule":"required"},{"rule":"email"}]'
+>
+<mao-text-field name="email" type="email"></mao-text-field>
+</mao-form-item>
+<mao-button type="submit" color="primary">Save</mao-button>
+</mao-form>
+```
+
+### Presentation
+
+- `<mao-icon>` [Documentation](/#/icon): Inline Lucide SVG; supports `name`, `size`, `label`, and `stroke-width`. If `label` is omitted, `aria-hidden="true"` is set automatically.
+- `<mao-badge>` [Documentation](/#/badge): Status badge; the `tone` property accepts values: `primary|secondary|info|success|warning|danger|neutral|solid`.
+- `<mao-avatar>` [Documentation](/#/avatar): Avatar displaying an initial or an image; supports `label`, `src`, `alt`, `size`, and `tone`.
+- `<ma

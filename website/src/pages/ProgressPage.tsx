@@ -40,14 +40,14 @@ export function ProgressPage() {
 
       <h2>色调</h2>
       <Demo
-        code={`<mao-progress value="32" tone="accent" show-value></mao-progress>
-<mao-progress value="64" tone="sage" show-value></mao-progress>
-<mao-progress value="88" tone="blue" show-value></mao-progress>`}
+        code={`<mao-progress value="32" tone="primary" show-value></mao-progress>
+<mao-progress value="64" tone="success" show-value></mao-progress>
+<mao-progress value="88" tone="info" show-value></mao-progress>`}
       >
         <div className="demo-col" style={{ width: "100%", maxWidth: 420 }}>
-          <mao-progress value={32} tone="accent" show-value />
-          <mao-progress value={64} tone="sage" show-value />
-          <mao-progress value={88} tone="blue" show-value />
+          <mao-progress value={32} tone="primary" show-value />
+          <mao-progress value={64} tone="success" show-value />
+          <mao-progress value={88} tone="info" show-value />
         </div>
       </Demo>
 

@@ -19,22 +19,22 @@ export function NoticePage() {
       <h2>色调</h2>
       <Demo
         code={`<mao-notice tone="info" title="提示">图标与标题由组件内部渲染，正文走默认插槽。</mao-notice>
-<mao-notice tone="sage" title="更改已保存">你的内容已经安全保存。</mao-notice>
-<mao-notice tone="blue" title="同步中">正在与远端仓库同步。</mao-notice>
-<mao-notice tone="accent" title="新特性">试试内置的 40 个图标。</mao-notice>
+<mao-notice tone="success" title="更改已保存">你的内容已经安全保存。</mao-notice>
+<mao-notice tone="info" title="同步中">正在与远端仓库同步。</mao-notice>
+<mao-notice tone="primary" title="新特性">试试内置的 40 个图标。</mao-notice>
 <mao-notice tone="danger" title="删除失败">请检查权限后重试。</mao-notice>`}
       >
         <div className="demo-col" style={{ width: "100%", maxWidth: 520 }}>
           <mao-notice tone="info" title="提示">
             图标与标题由组件内部渲染，正文走默认插槽。
           </mao-notice>
-          <mao-notice tone="sage" title="更改已保存">
+          <mao-notice tone="success" title="更改已保存">
             你的内容已经安全保存。
           </mao-notice>
-          <mao-notice tone="blue" title="同步中">
+          <mao-notice tone="info" title="同步中">
             正在与远端仓库同步。
           </mao-notice>
-          <mao-notice tone="accent" title="新特性">
+          <mao-notice tone="primary" title="新特性">
             试试内置的 40 个图标。
           </mao-notice>
           <mao-notice tone="danger" title="删除失败">

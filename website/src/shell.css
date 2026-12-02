@@ -56,8 +56,10 @@ body,
   align-items: center;
   height: var(--docs-topbar);
   padding: 0 var(--mt-space-4);
-  border-bottom: 1px solid var(--mt-border);
-  background: var(--mt-surface);
+  background: color-mix(in srgb, var(--mt-surface-1) 64%, transparent);
+  box-shadow: 0 12px 28px -26px color-mix(in srgb, var(--mt-text) 28%, transparent);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
 }
 
 .topbar > mao-brand {
@@ -93,13 +95,13 @@ body,
   border: 1px solid var(--mt-border);
   border-radius: var(--mt-radius-lg);
   background: var(--mt-bg);
-  color: var(--mt-muted);
+  color: var(--mt-text-muted);
   cursor: text;
   transition: border-color var(--mt-dur-fast) var(--mt-ease);
 }
 
 .topbar-search:focus-within {
-  border-color: var(--mt-color-primary);
+  border-color: var(--mt-primary-text);
 }
 
 .topbar-search input {
@@ -114,7 +116,7 @@ body,
 }
 
 .topbar-search input::placeholder {
-  color: var(--mt-muted);
+  color: var(--mt-text-muted);
 }
 
 .topbar-hint {
@@ -124,7 +126,7 @@ body,
   border-radius: var(--mt-radius-sm);
   font-family: var(--mt-mono);
   font-size: var(--mt-fs-xs);
-  color: var(--mt-muted);
+  color: var(--mt-text-muted);
 }
 
 .search-overlay {
@@ -146,7 +148,7 @@ body,
   overflow: hidden;
   border: 1px solid var(--mt-border);
   border-radius: var(--mt-radius-xl);
-  background: var(--mt-surface);
+  background: var(--mt-surface-1);
   box-shadow: var(--mt-shadow-overlay);
 }
 
@@ -156,7 +158,7 @@ body,
   gap: var(--mt-space-2);
   padding: var(--mt-space-3);
   border-bottom: 1px solid var(--mt-border);
-  color: var(--mt-muted);
+  color: var(--mt-text-muted);
 }
 
 .search-field {
@@ -179,7 +181,7 @@ body,
   border: 0;
   border-radius: var(--mt-radius);
   background: transparent;
-  color: var(--mt-muted);
+  color: var(--mt-text-muted);
   cursor: pointer;
 }
 
@@ -213,19 +215,19 @@ body,
 }
 
 .search-item.is-active {
-  background: color-mix(in srgb, var(--mt-fill-primary) 18%, transparent);
-  color: var(--mt-color-primary);
+  background: var(--mt-surface-2);
+  color: var(--mt-text);
 }
 
 .search-where {
-  color: var(--mt-muted);
+  color: var(--mt-text-muted);
   font-size: var(--mt-fs-sm);
 }
 
 .search-empty {
   margin: 0;
   padding: var(--mt-space-6) 0;
-  color: var(--mt-muted);
+  color: var(--mt-text-muted);
   font-size: var(--mt-fs-md);
   text-align: center;
 }
@@ -236,7 +238,7 @@ body,
   gap: var(--mt-space-4);
   padding: var(--mt-space-2) var(--mt-space-3);
   border-top: 1px solid var(--mt-border);
-  color: var(--mt-muted);
+  color: var(--mt-text-muted);
   font-size: var(--mt-fs-xs);
 }
 
@@ -259,11 +261,13 @@ body,
 .sidebar {
   display: flex;
   flex-direction: column;
-  width: 264px;
+  width: 240px;
   flex: none;
-  padding: var(--mt-space-4) var(--mt-space-3);
-  background: var(--mt-surface);
-  border-right: 1px solid var(--mt-border);
+  padding: var(--mt-space-4);
+  background: color-mix(in srgb, var(--mt-surface-1) 38%, transparent);
+  box-shadow: 12px 0 32px -28px color-mix(in srgb, var(--mt-text) 32%, transparent);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
   position: sticky;
   top: var(--docs-topbar);
   height: calc(100vh - var(--docs-topbar));
@@ -286,81 +290,53 @@ body,
   background: transparent;
 }
 
-.sidebar summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--mt-space-2);
-  padding: 7px var(--mt-space-2);
-  border-radius: var(--mt-radius-sm);
-  color: color-mix(in srgb, var(--mt-muted) 68%, var(--mt-bg));
+.sidebar-heading {
+  margin: 0;
+  padding: 4px 10px;
+  color: var(--mt-text-muted);
   font-size: var(--mt-fs-xs);
-  letter-spacing: 0.08em;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
   font-weight: 600;
-  cursor: pointer;
-  list-style: none;
-  transition: background-color var(--mt-dur-fast) var(--mt-ease),
-    color var(--mt-dur-fast) var(--mt-ease);
-}
-
-.sidebar summary::-webkit-details-marker {
-  display: none;
-}
-
-.sidebar .group-chevron {
-  margin-left: auto;
-  transition: transform var(--mt-dur-fast) var(--mt-ease);
-}
-
-.sidebar details[open] > summary .group-chevron {
-  transform: rotate(180deg);
-}
-
-.sidebar summary:hover {
-  background: color-mix(in srgb, var(--mt-fill-primary) 10%, transparent);
-  color: var(--mt-text);
-}
-
-.sidebar summary:focus-visible {
-  outline: 2px solid var(--mt-accent);
-  outline-offset: 2px;
-}
-
-.sidebar summary.active {
-  background: color-mix(in srgb, var(--mt-fill-primary) 13%, transparent);
-  color: var(--mt-color-primary);
 }
 
 .sidebar-links {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: var(--mt-space-1) 0 0;
+  gap: 1px;
+  padding: var(--mt-space-2) 0 0;
 }
 
 .sidebar-group + .sidebar-group {
-  margin-top: var(--mt-space-2);
+  margin-top: var(--mt-space-4);
 }
 
 .sidebar-links a {
   display: block;
-  padding: 6px var(--mt-space-2) 6px var(--mt-space-5);
-  border-radius: var(--mt-radius-sm);
-  color: var(--mt-text);
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: var(--mt-text-muted);
   font-size: var(--mt-fs-md);
+  line-height: 1.45;
   text-decoration: none;
   transition: background-color var(--mt-dur-fast) var(--mt-ease),
     color var(--mt-dur-fast) var(--mt-ease);
 }
 
 .sidebar-links a:hover {
-  background: color-mix(in srgb, var(--mt-fill-primary) 10%, transparent);
+  background: var(--mt-surface-2);
+  color: var(--mt-text);
 }
 
 .sidebar-links a.active {
-  background: color-mix(in srgb, var(--mt-fill-primary) 13%, transparent);
-  color: var(--mt-color-primary);
-  font-weight: 600;
+  background: color-mix(in srgb, var(--mt-primary) 10%, transparent);
+  color: var(--mt-primary-text);
+  font-weight: 500;
+}
+
+.sidebar-links a:focus-visible {
+  outline: 2px solid var(--mt-primary);
+  outline-offset: 2px;
 }
 
 .content {
@@ -384,7 +360,7 @@ body,
   display: flex;
   gap: var(--mt-space-1);
   margin-bottom: var(--mt-space-4);
-  color: var(--mt-muted);
+  color: var(--mt-text-muted);
   font-family: var(--mt-mono);
   font-size: var(--mt-fs-xs);
 }
@@ -394,7 +370,7 @@ body,
 }
 
 .crumbs .now {
-  color: var(--mt-color-primary);
+  color: var(--mt-primary-text);
 }
 
 .content > h1 {

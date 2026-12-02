@@ -30,14 +30,14 @@ export function BrandPage() {
       <Demo
         code={`<div style={{ display: "flex", alignItems: "center", gap: 16, width: "100%" }}>
   <mao-brand name="MaoTaUI" icon-src="/logo.svg" icon-alt="MaoTaUI"></mao-brand>
-  <mao-badge tone="sage">v0.3</mao-badge>
+  <mao-badge tone="success">v0.3</mao-badge>
   <mao-icon name="chevron-right" size="14"></mao-icon>
   <mao-link href="#/colors" size="sm">组件文档</mao-link>
 </div>`}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16, width: "100%" }}>
           <mao-brand name="MaoTaUI" icon-src={LOGO} icon-alt="MaoTaUI" />
-          <mao-badge tone="sage">v0.3</mao-badge>
+          <mao-badge tone="success">v0.3</mao-badge>
           <mao-icon name="chevron-right" size={14} />
           <mao-link href="#/colors" size="sm">
             组件文档

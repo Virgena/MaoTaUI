@@ -11,14 +11,14 @@ export function AvatarPage() {
       <h2>首字头像</h2>
       <Demo
         code={`<mao-avatar label="林"></mao-avatar>
-<mao-avatar label="陈" tone="sage"></mao-avatar>
-<mao-avatar label="赵" tone="blue"></mao-avatar>
-<mao-avatar label="M" tone="accent"></mao-avatar>`}
+<mao-avatar label="陈" tone="success"></mao-avatar>
+<mao-avatar label="赵" tone="info"></mao-avatar>
+<mao-avatar label="M" tone="primary"></mao-avatar>`}
       >
         <mao-avatar label="林" />
-        <mao-avatar label="陈" tone="sage" />
-        <mao-avatar label="赵" tone="blue" />
-        <mao-avatar label="M" tone="accent" />
+        <mao-avatar label="陈" tone="success" />
+        <mao-avatar label="赵" tone="info" />
+        <mao-avatar label="M" tone="primary" />
       </Demo>
 
       <h2>尺寸</h2>
@@ -27,9 +27,9 @@ export function AvatarPage() {
 <mao-avatar label="中" size="md"></mao-avatar>
 <mao-avatar label="大" size="lg"></mao-avatar>`}
       >
-        <mao-avatar label="小" size="sm" tone="sage" />
-        <mao-avatar label="中" size="md" tone="sage" />
-        <mao-avatar label="大" size="lg" tone="sage" />
+        <mao-avatar label="小" size="sm" tone="success" />
+        <mao-avatar label="中" size="md" tone="success" />
+        <mao-avatar label="大" size="lg" tone="success" />
       </Demo>
 
       <h2>图片头像</h2>

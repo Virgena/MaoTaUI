@@ -7,6 +7,7 @@ import type { CSSProperties, DOMAttributes, ReactNode, RefAttributes } from "rea
 
 type Bool = boolean | undefined;
 type Color = "primary" | "secondary" | "success" | "warning" | "danger" | "info" | "neutral";
+type Tone = Color | "solid";
 
 interface MaoBase<E extends HTMLElement = HTMLElement> extends DOMAttributes<E>, RefAttributes<E> {
   id?: string;
@@ -141,7 +142,7 @@ interface MaoIconAttrs extends MaoBase {
 }
 
 interface MaoBadgeAttrs extends MaoBase {
-  tone?: "neutral" | "accent" | "danger" | "sage" | "blue" | "solid";
+  tone?: Tone;
 }
 
 interface MaoAvatarAttrs extends MaoBase {
@@ -149,7 +150,7 @@ interface MaoAvatarAttrs extends MaoBase {
   src?: string;
   alt?: string;
   size?: "sm" | "md" | "lg";
-  tone?: "sage" | "blue" | "accent";
+  tone?: Color;
 }
 
 interface MaoProgressAttrs extends MaoBase {
@@ -157,14 +158,14 @@ interface MaoProgressAttrs extends MaoBase {
   max?: number | string;
   label?: string;
   "show-value"?: Bool;
-  tone?: "accent" | "sage" | "blue";
+  tone?: Color;
 }
 
 interface MaoMetricAttrs extends MaoBase {
   label?: string;
   value?: string;
   trend?: string;
-  tone?: "sage" | "danger";
+  tone?: "success" | "danger";
 }
 
 interface MaoMiniChartAttrs extends MaoBase {
@@ -172,7 +173,7 @@ interface MaoMiniChartAttrs extends MaoBase {
   active?: number | string;
   label?: string;
   unit?: string;
-  tone?: "sage" | "blue" | "accent";
+  tone?: Color;
 }
 
 interface MaoDividerAttrs extends MaoBase {
@@ -214,7 +215,7 @@ interface MaoScrollShadowAttrs extends MaoBase {
 }
 
 interface MaoNoticeAttrs extends MaoBase {
-  tone?: "info" | "sage" | "blue" | "accent" | "danger";
+  tone?: Color;
   title?: string;
 }
 

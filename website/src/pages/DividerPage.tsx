@@ -55,13 +55,13 @@ export function DividerPage() {
       <h2>虚线与颜色</h2>
       <Demo
         code={`<mao-divider dashed></mao-divider>
-<mao-divider color="var(--mt-color-primary)"></mao-divider>
-<mao-divider color="var(--mt-color-danger)" dashed></mao-divider>`}
+<mao-divider color="var(--mt-primary-text)"></mao-divider>
+<mao-divider color="var(--mt-danger-text)" dashed></mao-divider>`}
       >
         <div className="demo-stack">
           <mao-divider dashed />
-          <mao-divider color="var(--mt-color-primary)" />
-          <mao-divider color="var(--mt-color-danger)" dashed />
+          <mao-divider color="var(--mt-primary-text)" />
+          <mao-divider color="var(--mt-danger-text)" dashed />
         </div>
       </Demo>
 

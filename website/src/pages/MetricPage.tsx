@@ -40,7 +40,7 @@ export function MetricPage() {
           <mao-card bordered hoverable>
             <div className="mt-card-body">
               <mao-metric label="平均响应" value="182ms" trend="-14ms" tone="danger" />
-              <mao-mini-chart values="54,48,44,40,38,33,30" label="近 7 天" unit="ms" tone="blue" />
+              <mao-mini-chart values="54,48,44,40,38,33,30" label="近 7 天" unit="ms" tone="info" />
             </div>
           </mao-card>
         </div>

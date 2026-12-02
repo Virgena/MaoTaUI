@@ -33,22 +33,22 @@ export function IconPage() {
 
       <h2>颜色与描边</h2>
       <Demo
-        code={`<span style={{ color: "var(--mt-color-primary)" }}><mao-icon name="info" size="20" /></span>
-<span style={{ color: "var(--mt-color-success)" }}><mao-icon name="check" size="20" /></span>
-<span style={{ color: "var(--mt-color-warning)" }}><mao-icon name="triangle-alert" size="20" /></span>
-<span style={{ color: "var(--mt-color-danger)" }}><mao-icon name="x" size="20" /></span>
+        code={`<span style={{ color: "var(--mt-primary-text)" }}><mao-icon name="info" size="20" /></span>
+<span style={{ color: "var(--mt-success-text)" }}><mao-icon name="check" size="20" /></span>
+<span style={{ color: "var(--mt-warning-text)" }}><mao-icon name="triangle-alert" size="20" /></span>
+<span style={{ color: "var(--mt-danger-text)" }}><mao-icon name="x" size="20" /></span>
 <mao-icon name="heart" size="20" stroke-width="2" />`}
       >
-        <span style={{ color: "var(--mt-color-primary)" }}>
+        <span style={{ color: "var(--mt-primary-text)" }}>
           <mao-icon name="info" size={20} />
         </span>
-        <span style={{ color: "var(--mt-color-success)" }}>
+        <span style={{ color: "var(--mt-success-text)" }}>
           <mao-icon name="check" size={20} />
         </span>
-        <span style={{ color: "var(--mt-color-warning)" }}>
+        <span style={{ color: "var(--mt-warning-text)" }}>
           <mao-icon name="triangle-alert" size={20} />
         </span>
-        <span style={{ color: "var(--mt-color-danger)" }}>
+        <span style={{ color: "var(--mt-danger-text)" }}>
           <mao-icon name="x" size={20} />
         </span>
         <mao-icon name="heart" size={20} stroke-width={2} />

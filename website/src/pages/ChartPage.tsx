@@ -19,14 +19,14 @@ export function ChartPage() {
 
       <h2>色调</h2>
       <Demo
-        code={`<mao-mini-chart values="20,35,28,44,39,52,61" tone="sage"></mao-mini-chart>
-<mao-mini-chart values="20,35,28,44,39,52,61" tone="blue"></mao-mini-chart>
-<mao-mini-chart values="20,35,28,44,39,52,61" tone="accent"></mao-mini-chart>`}
+        code={`<mao-mini-chart values="20,35,28,44,39,52,61" tone="success"></mao-mini-chart>
+<mao-mini-chart values="20,35,28,44,39,52,61" tone="info"></mao-mini-chart>
+<mao-mini-chart values="20,35,28,44,39,52,61" tone="primary"></mao-mini-chart>`}
       >
         <div className="demo-grid">
-          <mao-mini-chart values="20,35,28,44,39,52,61" tone="sage" />
-          <mao-mini-chart values="20,35,28,44,39,52,61" tone="blue" />
-          <mao-mini-chart values="20,35,28,44,39,52,61" tone="accent" />
+          <mao-mini-chart values="20,35,28,44,39,52,61" tone="success" />
+          <mao-mini-chart values="20,35,28,44,39,52,61" tone="info" />
+          <mao-mini-chart values="20,35,28,44,39,52,61" tone="primary" />
         </div>
       </Demo>
 

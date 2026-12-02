@@ -1,11 +1,10 @@
 import type { Theme } from "../../../src/core/theme.ts";
-import { LOGO } from "../logo.ts";
 import { Search } from "./Search.tsx";
 
 export function TopBar({ theme, onToggle }: { theme: Theme; onToggle: () => void }) {
   return (
     <header className="topbar">
-      <mao-brand name="MaoTaUI" href="#/colors" icon-src={LOGO} icon-alt="MaoTaUI" />
+      <mao-brand name="MaoTaUI" href="#/colors" />
       <Search />
       <mao-button
         variant="bordered"

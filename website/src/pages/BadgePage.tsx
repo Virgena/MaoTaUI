@@ -1,7 +1,7 @@
 import { ApiProps } from "../components/ApiProps.tsx";
 import { Demo } from "../components/Demo.tsx";
 
-const TONES = ["neutral", "accent", "danger", "sage", "blue", "solid"] as const;
+const TONES = ["neutral", "primary", "danger", "success", "info", "solid"] as const;
 
 export function BadgePage() {
   return (
@@ -21,7 +21,7 @@ export function BadgePage() {
       <h2>常见位置</h2>
       <Demo
         code={`<mao-header name="发布计划" description="本周四上线">
-  <mao-badge slot="end" tone="sage">进行中</mao-badge>
+  <mao-badge slot="end" tone="success">进行中</mao-badge>
 </mao-header>
 
 <mao-card bordered>
@@ -33,7 +33,7 @@ export function BadgePage() {
       >
         <div className="demo-col" style={{ width: "100%", maxWidth: 420 }}>
           <mao-header name="发布计划" description="本周四上线">
-            <mao-badge slot="end" tone="sage">
+            <mao-badge slot="end" tone="success">
               进行中
             </mao-badge>
           </mao-header>
